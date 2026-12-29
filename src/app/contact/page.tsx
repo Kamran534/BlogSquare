@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
+import type { GlobeMethods } from "react-globe.gl";
 
 // Dynamically import Globe to avoid SSR issues
 const Globe = dynamic(() => import("react-globe.gl"), { 
@@ -20,8 +21,8 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [globeLoaded, setGlobeLoaded] = useState(false);
-  const [globeError, setGlobeError] = useState(false);
-  const globeEl = useRef<any>(null);
+  const [globeError] = useState(false);
+  const globeEl = useRef<GlobeMethods | undefined>(undefined);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -121,10 +122,10 @@ export default function ContactPage() {
         {/* Mobile Centered Content */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl font-bold tracking-tight text-body sm:text-4xl">
-            Let's <span className="text-[var(--accent)]">Connect</span> & Create
+            Let&apos;s <span className="text-[var(--accent)]">Connect</span> & Create
           </h1>
           <p className="mx-auto mt-6 max-w-sm text-lg text-gray-900 dark:text-white leading-relaxed">
-            Ready to transform your ideas into reality? We're here to make it happen.
+            Ready to transform your ideas into reality? We&apos;re here to make it happen.
           </p>
           
           {/* Mobile Action Buttons */}
@@ -233,11 +234,11 @@ export default function ContactPage() {
         {/* Centered Content */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl font-bold tracking-tight text-body sm:text-6xl lg:text-7xl">
-            Let's <span className="text-[var(--accent)]">Connect</span> & Create
+            Let&apos;s <span className="text-[var(--accent)]">Connect</span> & Create
           </h1>
           <p className="mx-auto mt-8 max-w-3xl text-xl text-gray-900 dark:text-white leading-relaxed">
-            Ready to transform your ideas into reality? Whether you're looking to collaborate, 
-            explore our services, or simply have a chat, we're here to make it happen.
+            Ready to transform your ideas into reality? Whether you&apos;re looking to collaborate, 
+            explore our services, or simply have a chat, we&apos;re here to make it happen.
           </p>
           
           {/* Action Buttons */}
@@ -289,7 +290,7 @@ export default function ContactPage() {
               <div>
                 <h2 className="text-2xl md:text-3xl font-bold text-body">Send us a message</h2>
                 <p className="mt-2 text-sm md:text-base text-muted">
-                  Fill out the form below and we'll get back to you within 24 hours.
+                  Fill out the form below and we&apos;ll get back to you within 24 hours.
                 </p>
               </div>
 
@@ -370,7 +371,7 @@ export default function ContactPage() {
                 {submitStatus === "success" && (
                   <div className="rounded-lg bg-green-50 border border-green-200 p-4 text-green-800">
                     <p className="font-medium">Message sent successfully!</p>
-                    <p className="text-sm">We'll get back to you soon.</p>
+                    <p className="text-sm">We&apos;ll get back to you soon.</p>
                   </div>
                 )}
               </form>
@@ -381,7 +382,7 @@ export default function ContactPage() {
               <div>
                 <h2 className="text-2xl md:text-3xl font-bold text-body">Get in Touch</h2>
                 <p className="mt-2 text-sm md:text-base text-muted">
-                  We're based in Lahore, Pakistan, but serve clients worldwide.
+                  We&apos;re based in Lahore, Pakistan, but serve clients worldwide.
                 </p>
               </div>
               
@@ -502,7 +503,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg md:text-xl font-bold text-body mb-2 md:mb-3 group-hover:text-[var(--accent)] transition-colors duration-300">What are your business hours?</h3>
-                    <p className="text-sm md:text-base text-gray-600 dark:text-muted leading-relaxed">We're available Monday-Friday 9 AM-6 PM and Saturday 10 AM-4 PM (Pakistan Standard Time). We also offer emergency support for critical issues.</p>
+                    <p className="text-sm md:text-base text-gray-600 dark:text-muted leading-relaxed">We&apos;re available Monday-Friday 9 AM-6 PM and Saturday 10 AM-4 PM (Pakistan Standard Time). We also offer emergency support for critical issues.</p>
                   </div>
                 </div>
               </div>
@@ -519,7 +520,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg md:text-xl font-bold text-body mb-2 md:mb-3 group-hover:text-[var(--accent)] transition-colors duration-300">Can I schedule a call?</h3>
-                    <p className="text-sm md:text-base text-gray-600 dark:text-muted leading-relaxed">Absolutely! Mention your preferred time in your message and we'll arrange a call. We also offer video consultations for complex projects.</p>
+                    <p className="text-sm md:text-base text-gray-600 dark:text-muted leading-relaxed">Absolutely! Mention your preferred time in your message and we&apos;ll arrange a call. We also offer video consultations for complex projects.</p>
                   </div>
                 </div>
               </div>
